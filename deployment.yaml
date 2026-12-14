@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: josue-exam-deployment
+  labels:
+    app: josue-exam
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: josue-exam
+  template:
+    metadata:
+      labels:
+        app: josue-exam
+    spec:
+      containers:
+        - name: josue-exam-container
+          image: josuejosh/josue_2026_exam:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
